@@ -12,6 +12,7 @@ issue by updating or adding a top comment block.
 
 - There is [eslint-plugin-header](https://github.com/Stuk/eslint-plugin-header). AFAIK, this plugin [does not support eslint@9](https://github.com/open-telemetry/opentelemetry-js-contrib/pull/3001#discussion_r2338202665). It can also [accidentally blow away a top-comment](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/2967).
 - There is [eslint-plugin-license-header](https://github.com/nikku/eslint-plugin-license-header). I like this plugin. However, it does [not support having multiple allowed headers, or a pattern for allowed headers](https://github.com/nikku/eslint-plugin-license-header/issues/14). The [opentelemetry-js-contrib](https://github.com/open-telemetry/opentelemetry-js-contrib) requires this functionality. I have a [PR on eslint-plugin-license-header](https://github.com/nikku/eslint-plugin-license-header/pull/26) for this, which hopefully will eventually be included, in some form.
+    - Also, a minor thing, this plugin package currently has a peerDep on `eslint`, which means needing to have an eslint install even when using this plugin with oxlint.
 
 If you run into some issue with this plugin, it is very possible that the above
 plugins are better battle-tested.
@@ -78,6 +79,47 @@ The node versions supported (see package.json#engines) are selected to match tha
 
     ```
     npx eslint --fix
+    ```
+
+# Usage with oxlint
+
+If you use [oxlint](https://oxc.rs/docs/guide/usage/linter) -- an alternative
+to eslint that supports eslint plugins (or at least some of them).
+
+1. Install it.
+
+    ```
+    npm install --save-dev eslint-plugin-yet-another-license-header
+    ```
+
+2. Add it to your oxlint config file, e.g. ".oxlintrc.jsonc":
+
+    ```json
+    {
+        // ...
+        "jsPlugins": [
+            "eslint-plugin-yet-another-license-header",
+        ],
+        "rules": {
+            "yet-another-license-header/header": [
+                "error",
+                { "headerFile": "./scripts/license-header.js" },
+            ],
+            // ...
+        }
+    }
+    ```
+
+3. Lint it.
+
+    ```
+    npx oxlint
+    ```
+
+4. Fix it.
+
+    ```
+    npx oxlint --fix
     ```
 
 # Configuration

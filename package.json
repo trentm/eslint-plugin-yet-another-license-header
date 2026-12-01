@@ -35,7 +35,8 @@
         "eslint",
         "plugin",
         "header",
-        "license"
+        "license",
+        "oxlint"
     ],
     "author": "Trent Mick <trentm@gmail.com>",
     "license": "Apache-2.0",
