@@ -6,6 +6,10 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    ignore:
+      # mocha@12 requires node >=20. While this still supports node 18 we cannot take that update.
+      - dependency-name: 'mocha'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: "github-actions"
     directory: "/"
